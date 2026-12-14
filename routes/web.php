@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LaundryOrderController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('login'));
@@ -30,4 +32,20 @@ Route::middleware('auth')->group(function () {
     Route::post('/pesanan', [LaundryOrderController::class, 'store'])->name('orders.store');
     Route::get('/riwayat-pesanan', [LaundryOrderController::class, 'index'])->name('orders.index');
     Route::get('/pesanan/{order}', [LaundryOrderController::class, 'show'])->name('orders.show');
+});
+
+// Fitur admin: Kelola Pesanan dan Kelola Layanan
+
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/pesanan', [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::get('/pesanan/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
+    Route::patch('/pesanan/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
+
+    Route::get('/layanan', [AdminServiceController::class, 'index'])->name('services.index');
+    Route::get('/layanan/tambah', [AdminServiceController::class, 'create'])->name('services.create');
+    Route::post('/layanan', [AdminServiceController::class, 'store'])->name('services.store');
+    Route::get('/layanan/{service}/ubah', [AdminServiceController::class, 'edit'])->name('services.edit');
+    Route::put('/layanan/{service}', [AdminServiceController::class, 'update'])->name('services.update');
+    Route::patch('/layanan/{service}/status', [AdminServiceController::class, 'toggle'])->name('services.toggle');
+    Route::delete('/layanan/{service}', [AdminServiceController::class, 'destroy'])->name('services.destroy');
 });
