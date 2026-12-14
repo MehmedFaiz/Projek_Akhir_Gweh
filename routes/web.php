@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ServiceInfoController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LaundryOrderController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
@@ -18,7 +21,12 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('/dashboard', fn () => view('dashboard'))->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::get('/layanan', [ServiceInfoController::class, 'index'])->name('services.index');
 
     Route::middleware('role:admin')->group(function () {
         Route::get('/admin/dashboard', fn () => view('admin.dashboard'))->name('admin.dashboard');
