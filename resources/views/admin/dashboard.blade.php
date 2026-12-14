@@ -1,9 +1,13 @@
 @extends('layouts.app')
 @section('content')
-<h3>Dashboard Admin</h3>
-<p>Halo, {{ auth()->user()->name }}</p>
-<form method="POST" action="{{ route('logout') }}">
-    @csrf
-    <button class="btn btn-outline-danger">Logout</button>
-</form>
+<div class="card mx-auto" style="max-width: 720px;">
+    <div class="card-body p-4">
+        <h3 class="fw-bold">Dashboard Admin</h3>
+        <p class="muted">Halo, {{ auth()->user()->name }}</p>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button class="btn btn-outline-danger">Logout</button>
+        </form>
+    </div>
+</div>
 @endsection
